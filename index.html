@@ -87,7 +87,7 @@ footer{padding:28px clamp(20px,6vw,88px);border-top:1px solid var(--line);color:
 <script>
 /* ===== EDIT YOUR CONTENT HERE ===== */
 // Name on the hero. Letters available: a-z (lowercase, no spaces). One object per line.
-const NAME=[{text:"suntipap",indent:300},{text:"meemangkang",indent:0}];
+const NAME=[{text:"suntipap"},{text:"meemangkang"}];
 const ROLE="Your profession, based in your city";
 const ABOUT=["Write two or three sentences about yourself here: who you are, what you do, and what you care about.","Add what you are looking for, such as freelance work, a full-time role, or collaborations."];
 const SKILLS=["Skill one","Skill two","Skill three","Skill four","Skill five"];
@@ -157,26 +157,28 @@ x:["M8 -112 L90 0 M92 -112 L8 0",100],
 y:["M6 -112 L50 -4 M96 -112 L48 8 C34 44 20 66 -4 66",102,0,1],
 z:["M10 -108 L88 -108 L10 0 L92 0",100]};
 const HAND=[[-10,8,-8],[7,-10,-12],[-6,12,-6],[9,-6,-14],[-8,10,-8],[12,-12,-10],[-7,6,-8],[8,-8,-14],[-11,11,-6],[6,-6,-10],[-9,8,-8]];
-const SX=1.5,STROKE=30,KO=16,INK="#efe9dd",BG="#0b0b0a";
+const SX=1.5,STROKE=30,KO=8,INK="#efe9dd",BG="#0b0b0a";
 
+const FIT=true; // true = every line is scaled to the same width
+function place(ln,n,sc,x){const out=[];for(const c of ln.text){const g=G[c];if(!g)continue;const h=HAND[n%HAND.length],w=g[1]*SX*sc;out.push({g,h,w,x});x+=w+h[2]*sc;n++}return{out,n}}
 function layout(lines){
- const L=[];let base=0,n=0,x0=1e9,x1=-1e9,top=1e9,bot=-1e9;
+ let n=0;
+ const ext=lines.map(ln=>{const p=place(ln,n,1,0);n=p.n;const a=p.out;return a.length?a[a.length-1].x+a[a.length-1].w:1});
+ const T=Math.max(...ext),L=[];let base=0,x0=1e9,x1=-1e9,top=1e9,bot=-1e9;n=0;
  lines.forEach((ln,li)=>{
-  const asc=[...ln.text].some(c=>G[c]&&G[c][2]);
-  if(li)base+=asc?208:128;
-  let x=ln.indent||0;
-  for(const c of ln.text){const g=G[c];if(!g)continue;
-   const h=HAND[n%HAND.length],w=g[1]*SX,y=base+h[1];
-   L.push({s:g[0].split(/(?=M)/).map(t=>t.trim()),x,y,w,r:h[0],cx:x+w/2,cy:y-60});
-   x0=Math.min(x0,x);x1=Math.max(x1,x+w);top=Math.min(top,y-(g[2]?196:116));bot=Math.max(bot,y+(g[3]?72:12));
-   x+=w+h[2];n++}});
- const p=26;return{L,vb:[x0-p,top-p,x1-x0+2*p,bot-top+2*p]}}
+  const sc=FIT?T/ext[li]:1,asc=[...ln.text].some(c=>G[c]&&G[c][2]);
+  if(li)base+=(asc?208:128)*sc;
+  const p=place(ln,n,sc,FIT?0:(ln.indent||0));n=p.n;
+  p.out.forEach(o=>{const y=base+o.h[1]*sc;
+   L.push({s:o.g[0].split(/(?=M)/).map(t=>t.trim()),x:o.x,y,w:o.w,r:o.h[0],sc,cx:o.x+o.w/2,cy:y-60*sc});
+   x0=Math.min(x0,o.x);x1=Math.max(x1,o.x+o.w);top=Math.min(top,y-(o.g[2]?196:116)*sc);bot=Math.max(bot,y+(o.g[3]?72:12)*sc)})});
+ const pd=26;return{L,vb:[x0-pd,top-pd,x1-x0+2*pd,bot-top+2*pd]}}
 
 const svg=$("#word"),hero=$("#hero"),lay=layout(NAME);
 svg.setAttribute("viewBox",lay.vb.join(" "));
 svg.innerHTML=lay.L.map((l,i)=>{
  const ps=(col,sw,cls)=>l.s.map((d,j)=>'<path class="dr" d="'+d+'" pathLength="1" stroke="'+col+'" stroke-width="'+sw+'" style="--i:'+i+';--j:'+j+'"/>').join("");
- return '<g transform="translate('+l.x.toFixed(1)+' '+l.y.toFixed(1)+') rotate('+l.r+' '+(l.w/2).toFixed(1)+' -60)"><g class="in" style="--i:'+i+'"><g class="l" data-i="'+i+'"><g transform="scale('+SX+' 1)">'+ps(BG,STROKE+KO)+ps(INK,STROKE)+'</g></g></g></g>'}).join("");
+ return '<g transform="translate('+l.x.toFixed(1)+' '+l.y.toFixed(1)+') rotate('+l.r+' '+(l.w/2).toFixed(1)+' '+(-60*l.sc).toFixed(1)+')"><g class="in" style="--i:'+i+'"><g class="l" data-i="'+i+'"><g transform="scale('+(SX*l.sc).toFixed(3)+' '+l.sc.toFixed(3)+')">'+ps(BG,STROKE+KO)+ps(INK,STROKE)+'</g></g></g></g>'}).join("");
 requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add("go")));
 
 /* springs: letters lean toward the pointer, can be dragged, and settle back */
