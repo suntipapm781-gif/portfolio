@@ -33,8 +33,8 @@ nav div{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .l{cursor:grab;touch-action:none}
 #hero[data-drag],#hero[data-drag] .l{cursor:grabbing}
 .sub{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
-section{padding:clamp(72px,12vw,150px) clamp(20px,6vw,88px)}
-.wrap{max-width:1100px;margin:0 auto}
+section{padding:clamp(72px,12vw,150px) clamp(20px,7.5vw,140px)}
+.wrap{max-width:1700px;margin:0 auto}
 h2{font-weight:600;font-size:clamp(30px,5vw,56px);line-height:1.05;margin:0 0 28px;letter-spacing:-.02em}
 .about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,6vw,80px)}
 .about p{margin:0 0 1em;max-width:60ch}
@@ -47,7 +47,7 @@ h2{font-weight:600;font-size:clamp(30px,5vw,56px);line-height:1.05;margin:0 0 28
 .btns button:hover{background:rgba(239,233,221,.12)}
 #track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;overscroll-behavior-x:contain}
 #track::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(86%,560px);scroll-snap-align:start}
+.card{flex:0 0 min(86%,760px);scroll-snap-align:start}
 .shot{aspect-ratio:4/3;border-radius:14px;display:grid;place-items:center;font-size:clamp(22px,3.4vw,34px);font-weight:600;color:rgba(11,11,10,.75);letter-spacing:-.01em}
 .card h3{margin:16px 0 4px;font-size:22px;font-weight:600}
 .card p{margin:0;color:var(--mute);max-width:46ch}
@@ -60,7 +60,7 @@ h2{font-weight:600;font-size:clamp(30px,5vw,56px);line-height:1.05;margin:0 0 28
 footer{padding:28px clamp(20px,6vw,88px);border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:760px){.about{grid-template-columns:1fr}nav div{gap:14px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.in{opacity:1;transform:none;transition:none}.dr{stroke-dashoffset:0;transition:none}.l{cursor:default}}
-.exp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,32px);margin-top:12px}
+.exp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,8vw,150px);margin-top:12px}
 .xc{position:relative;border-radius:22px;cursor:pointer;transition:transform .5s cubic-bezier(.16,1,.3,1);-webkit-tap-highlight-color:transparent}
 .xc img{display:block;width:100%;height:auto;border-radius:22px}
 .xc .h{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
