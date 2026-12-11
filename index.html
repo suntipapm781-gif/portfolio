@@ -70,12 +70,15 @@ footer{padding:28px clamp(20px,6vw,88px);border-top:1px solid var(--line);color:
 @media (max-width:760px){.exp{grid-template-columns:1fr;max-width:360px;margin-inline:auto}}
 @media (prefers-reduced-motion:reduce){.xc,.xc .h{transition:none}}
 @media (min-width:900px){#hero{--w:80%}#word{width:var(--w);left:calc((100% - var(--w))/2)}}
+.pt{display:block;flex:none;width:45%;height:auto;margin:0 auto 6px}
+@media (min-width:900px){.pt{width:21%}}
 </style>
 </head>
 <body>
 <nav aria-label="Main"><a href="#hero">Home</a><div><a href="#about">ABOUT ME</a><a href="#experience">WORK EXPERIENCE</a><a href="#about">SKILL</a><a href="#work">PORTFOLIO</a></div></nav>
 
 <header id="hero" aria-label="Intro">
+  <img class="pt" src="images/portfolio-title.png" alt="Portfolio">
   <div id="stage"><svg id="word" role="img" aria-label="Name" fill="none" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet"></svg></div>
   <div class="sub"><span id="role"></span><span>Move the mouse over the name, or drag a letter.</span></div>
 </header>
